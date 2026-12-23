@@ -768,10 +768,13 @@ elif page == "Register a person":
                 st.error("Consent must be confirmed before registration.")
             elif photo is None:
                 st.error("Capture a face photograph before saving.")
-            elif clean_id in latest_users or (FACES_DIR / clean_id).exists():
+            elif clean_id in latest_users:
                 st.error("That user ID is already in use. Choose a different ID.")
             else:
                 participant_folder = FACES_DIR / clean_id
+                if participant_folder.exists():
+                    # Leftover folder from an unfinished registration: clear it first
+                    shutil.rmtree(participant_folder, ignore_errors=True)
                 participant_folder.mkdir(parents=True, exist_ok=True)
                 image_path = participant_folder / "photo.jpg"
                 image_path.write_bytes(photo.getvalue())
