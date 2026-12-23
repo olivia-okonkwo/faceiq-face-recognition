@@ -1,0 +1,19 @@
+# Virtual environment (very large, never upload)
+venv/
+.venv/
+
+# Real face photos and user records (private)
+known_faces/
+database/users.json
+
+# DeepFace cache files
+*.pkl
+
+# Python clutter
+__pycache__/
+*.pyc
+
+# Old backups and secrets
+app_broken_backup.py
+FaceIQ_RESTORE*.py
+.env
